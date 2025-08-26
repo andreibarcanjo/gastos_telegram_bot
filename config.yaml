@@ -1,0 +1,6 @@
+telegram:
+  token: "8344785716:AAGo9nt_qQ1CoNJdjC1eJLMGJLANaEGb9dA"
+
+financials:
+  closing_day: 3
+  payment_day: 11
