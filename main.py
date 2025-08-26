@@ -2,8 +2,9 @@ import yaml
 import pandas as pd
 from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes
-
+import os
 # --- Funções de Leitura e Gravação ---
+
 
 # Caminho do arquivo de dados
 DATA_FILE = 'data/expenses.csv'
@@ -27,7 +28,7 @@ def save_expenses(df):
 with open('config.yaml', 'r') as file:
     config = yaml.safe_load(file)
 
-TOKEN = config['telegram']['token']
+TOKEN = os.environ.get('TELEGRAM_TOKEN')
 CLOSING_DAY = config['financials']['closing_day']
 # O payment_day não é usado na lógica atual, mas é bom mantê-lo
 PAYMENT_DAY = config['financials']['payment_day']
